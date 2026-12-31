@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer dimension table with integer surrogate keys."
+    columns:
+      - name: customer_sk
+        description: "Surrogate primary key for Power BI star schema joins."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_merchants
+    description: "Merchant dimension table with integer surrogate keys."
+    columns:
+      - name: merchant_sk
+        description: "Surrogate primary key for Power BI star schema joins."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_dates
+    description: "Calendar date dimension covering 2025-2027."
+    columns:
+      - name: date_sk
+        description: "YYYYMMDD integer date key."
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_transactions
+    description: "Central fact table of deduplicated ZAR payment transactions."
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_sk
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_sk
+      - name: merchant_sk
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_merchants')
+                field: merchant_sk
+      - name: date_sk
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_dates')
+                field: date_sk

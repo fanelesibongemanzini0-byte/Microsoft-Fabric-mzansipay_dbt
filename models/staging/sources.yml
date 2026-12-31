@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: mzansipay_bronze
+    description: "Raw Delta tables landed in Microsoft Fabric Lakehouse (lh_mzansipay_bronze)."
+    database: lh_mzansipay_bronze
+    schema: dbo
+    tables:
+      - name: raw_customers
+        description: "500 raw customer profiles with unstandardized SA province codes and NULLs."
+      - name: raw_merchants
+        description: "12 South African merchants across retail, fuel, airtime, and utilities."
+      - name: raw_transactions
+        description: "15,050 raw ZAR payment events including 50 intentional duplicate transaction_ids."
