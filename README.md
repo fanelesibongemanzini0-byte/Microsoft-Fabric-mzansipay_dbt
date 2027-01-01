@@ -36,8 +36,8 @@ An analytics engineering portfolio project modeling South African fintech paymen
                │
                ▼
        [ Power BI / BI ]
-
-### Tech Stack
+       
+Tech Stack
 
 • Cloud Data Platform: Microsoft Fabric (OneLake Lakehouse + Data Warehouse)
 • Transformation & Modeling: dbt Core (1.12.8) & dbt-fabric (1.12.0)
