@@ -36,8 +36,8 @@ An analytics engineering portfolio project modeling South African fintech paymen
                │
                ▼
        [ Power BI / BI ]
-       
-Tech Stack
+
+### Tech Stack
 
 • Cloud Data Platform: Microsoft Fabric (OneLake Lakehouse + Data Warehouse)
 • Transformation & Modeling: dbt Core (1.12.8) & dbt-fabric (1.12.0)
@@ -64,3 +64,31 @@ mzansipay-analytics/
 │           ├── dim_dates.sql
 │           └── fct_transactions.sql
 └── README.md
+
+
+
+Data Quality & Testing
+
+Every dbt build executes 24 automated data-quality checks across Silver and Gold:
+• Deduplication Verification: Confirms stg_transactions and fct_transactions contain 15,000 unique transaction_id rows (unique + not_null).
+• Domain Validation: Validates status values (Completed, Reversed, Failed - insufficient funds) and standardized South African provinces.
+• Star Schema Referential Integrity: Enforces relationships tests between fct_transactions foreign keys (customer_sk, merchant_sk, date_sk) and every dimension table.
+
+
+Local Setup Guide (Windows + dbt-fabric)
+
+
+1. Prerequisites
+
+1. Python 3.11 or 3.12 (64-bit)
+2. Microsoft ODBC Driver 18 for SQL Server
+    powershell
+    winget install Microsoft.msodbcsql.18
+3. Azure CLI (az)
+    powershell
+    winget install Microsoft.AzureCLI
+
+    (In Git Bash, ensure the Azure CLI directory is on your PATH):
+    export PATH="\$PATH:/c/Program Files/Microsoft SDKs/Azure/CLI2/wbin"
+echo 'export PATH="\$PATH:/c/Program Files/Microsoft SDKs/Azure/CLI2/wbin"' >> ~/.bashrc
+

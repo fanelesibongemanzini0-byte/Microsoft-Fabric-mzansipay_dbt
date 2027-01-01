@@ -1,0 +1,58 @@
+name: MzansiPay dbt CI
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'models/**'
+      - 'macros/**'
+      - 'dbt_project.yml'
+      - '.github/workflows/ci.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'models/**'
+      - 'macros/**'
+      - 'dbt_project.yml'
+      - '.github/workflows/ci.yml'
+
+jobs:
+  dbt-compile-check:
+    name: Validate dbt DAG & SQL Compilation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dbt-core & dbt-fabric
+        run: |
+          pip install --upgrade pip
+          pip install dbt-core dbt-fabric
+
+      - name: Create temporary offline CI profile
+        run: |
+          mkdir -p ~/.dbt
+          cat << 'PROFILE' > ~/.dbt/profiles.yml
+          mzansipay_dbt:
+            target: ci
+            outputs:
+              ci:
+                type: fabric
+                driver: "ODBC Driver 18 for SQL Server"
+                host: "microsoft.com"
+                port: 1433
+                database: "wh_mzansipay_dbt"
+                schema: "dbt_ci"
+                authentication: "CLI"
+                threads: 1
+          PROFILE
+
+      - name: Parse & compile all dbt models, sources, and tests
+        run: dbt parse
